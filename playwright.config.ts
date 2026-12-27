@@ -7,9 +7,13 @@ import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 import path from 'node:path';
 dotenv.config({ 
-  path: path.resolve(__dirname, '.env'),
+  path: path.resolve(import.meta.dirname, '.env'),
   quiet: true
 });
+
+const ISTOffset = 5.5*60*60*1000;     // IST Offset in milliseconds
+const now = new Date(Date.now() + ISTOffset).toISOString();      // current timestamp in India
+const timestampIST = now.replaceAll('T', '_').replaceAll(/\:/g, '-').replace(/\..*/, '');      // formatted in YYYY-MM-DD_HH-MM-SS
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -25,7 +29,12 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter:[
+    ['html', {
+      outputFolder: `test-report/${timestampIST}`,
+      open: 'never'
+    }]
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */

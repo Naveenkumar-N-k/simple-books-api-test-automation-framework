@@ -1,4 +1,3 @@
-
 import { expect, test } from '@playwright/test';
 import { verifyStatusCodeandReturnJSON } from '../../utilities/basic-utils';
 import { BooksService, Book } from '../../services/books';

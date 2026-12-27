@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { verifyStatusCodeandReturnJSON, throwingError } from '../../utilities/basic-utils';
+import { verifyStatusCodeandReturnJSON, throwingError, invalidAuthorizationHeader } from '../../utilities/basic-utils';
 import { OrderSubmissionResponse, Orders, OrdersService } from '../../services/orders';
 
 test('get orders', async ({request}) => {
@@ -57,6 +57,18 @@ test('get orders without authorization', async ({request}) => {
     })
 });
 
+test('get orders with invalid authorization', async ({request}) => {
+    const ordersService = new OrdersService(request);
+    
+    // getting orders with invalid authorization
+    const invalidAuthorizationHeaderIs = await invalidAuthorizationHeader();
+    const getOrdersResponse = await ordersService.getOrders(invalidAuthorizationHeaderIs);
+    const getOrdersResponseData = await verifyStatusCodeandReturnJSON(getOrdersResponse, 401) as {error: string};
+    expect(getOrdersResponseData).toEqual({
+        "error": "Invalid bearer token."
+    })
+});
+
 test('get an order', async ({request}) => {
     const ordersService = new OrdersService(request);
 
@@ -95,6 +107,30 @@ test('get an order without authorization', async ({request}) => {
     const getSpecificOrderResponseData = await verifyStatusCodeandReturnJSON(getSpecificOrderResponse, 401) as {error: string};
     expect(getSpecificOrderResponseData).toEqual({
         error: 'Missing Authorization header.'
+    });
+
+    // cleaning up
+    await ordersService.cleanupSpecificOrder(ordersService, submitOrderResponseData.orderId);
+});
+
+test('get an order with invalid authorization', async ({request}) => {
+    const ordersService = new OrdersService(request);
+    
+    // submitting order
+    const submitOrderRequestBody = await ordersService.validOrderingData();
+    const submitOrderResponse = await ordersService.submitOrder(submitOrderRequestBody);
+    const submitOrderResponseData = await verifyStatusCodeandReturnJSON(submitOrderResponse, 201) as OrderSubmissionResponse;
+    expect(submitOrderResponseData).toEqual({
+        created: true,
+        orderId: expect.any(String),
+    });
+
+    // getting order with invalid authorization
+    const invalidAuthorizationHeaderIs = await invalidAuthorizationHeader();
+    const getSpecificOrderResponse = await ordersService.getSpecificOrder(submitOrderResponseData.orderId, invalidAuthorizationHeaderIs);
+    const getSpecificOrderResponseData = await verifyStatusCodeandReturnJSON(getSpecificOrderResponse, 401) as {error: string};
+    expect(getSpecificOrderResponseData).toEqual({
+        "error": "Invalid bearer token."
     });
 
     // cleaning up

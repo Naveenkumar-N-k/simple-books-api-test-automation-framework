@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { OrdersService, OrderSubmissionResponse, randomCustomerName } from "../../services/orders";
-import { verifyStatusCodeandReturnJSON } from "../../utilities/basic-utils";
+import { invalidAuthorizationHeader, verifyStatusCodeandReturnJSON } from "../../utilities/basic-utils";
 import { Orders } from "../../services/orders";
 
 test('patch a customer name of an existing order', async ({request}) => {
@@ -54,6 +54,30 @@ test('patch a customer name without authorization', async ({request}) => {
         error: 'Missing Authorization header.'
     })
 
+    // cleaning up
+    await ordersService.cleanupSpecificOrder(ordersService, submitOrderResponseData.orderId);
+});
+
+test('patch a customer name with invalid authorization', async ({request}) => {
+    const ordersService = new OrdersService(request);
+    
+    // submitting order
+    const submitOrderRequestBody = await ordersService.validOrderingData();
+    const submitOrderResponse = await ordersService.submitOrder(submitOrderRequestBody);
+    const submitOrderResponseData = await verifyStatusCodeandReturnJSON(submitOrderResponse, 201) as OrderSubmissionResponse;
+    expect(submitOrderResponseData).toEqual({
+        created: true,
+        orderId: expect.any(String),
+    });
+
+    // patching customer name with invalid authorization
+    const invalidAuthorizationHeaderIs = await invalidAuthorizationHeader();
+    const modifySpecificOrderResponse = await ordersService.modifySpecificOrder(submitOrderResponseData.orderId, submitOrderRequestBody, invalidAuthorizationHeaderIs);
+    const modifySpecificOrderResponseData = await verifyStatusCodeandReturnJSON(modifySpecificOrderResponse, 401) as {error: string};
+    expect(modifySpecificOrderResponseData).toEqual({
+        "error": "Invalid bearer token."
+    })
+    
     // cleaning up
     await ordersService.cleanupSpecificOrder(ordersService, submitOrderResponseData.orderId);
 });

@@ -4,12 +4,15 @@ import { authorizationHeader, throwingError, verifyStatusCodeandReturnJSON } fro
 import { Book } from "./books";
 
 export type submitOrderRequestBody = {
-    bookId: number,
+    bookId: number | undefined,
     customerName: string,
-}
+};
 export type OrderSubmissionResponse = {
     created: boolean,
     orderId: string
+};
+export type AuthorizationHeader = {
+    Authorization: string
 };
 export type Orders = {
     id: string,
@@ -19,39 +22,40 @@ export type Orders = {
 
 export const randomCustomerName = () => `Test user ${String(Math.floor(Math.random()*10000)).padStart(4, '0')}`;
 
+export const header:AuthorizationHeader = await authorizationHeader();
+
 export class OrdersService{
     constructor(private request:APIRequestContext){}
     
     // Service
-    async submitOrder(requestBody?:submitOrderRequestBody, invalidAuthorizationHeader?: null | {'Authorization':string}):Promise<APIResponse>{
-        const header = await authorizationHeader();
-        if (invalidAuthorizationHeader) { return await this.request.post('/orders', { headers:invalidAuthorizationHeader, data:requestBody }) }
-        if (invalidAuthorizationHeader === null) { return await this.request.post('/orders', { data:requestBody }) }
+    async submitOrder(requestBody?:submitOrderRequestBody, authorizationHeaderIs?: null | AuthorizationHeader):Promise<APIResponse>{
+        if (authorizationHeaderIs) { return await this.request.post('/orders', { headers:authorizationHeaderIs, data:requestBody }) }
+        if (authorizationHeaderIs === null) { return await this.request.post('/orders', { data:requestBody }) }
         if (!requestBody) { return await this.request.post('/orders', { headers:header }) }
         return await this.request.post('/orders', { headers:header, data:requestBody })
     }
 
-    async getOrders(authorizationHeaderIs?:null):Promise<APIResponse> { 
+    async getOrders(authorizationHeaderIs?:null | AuthorizationHeader):Promise<APIResponse> { 
         if (authorizationHeaderIs === null){ return await this.request.get('/orders') }
-        const header = await authorizationHeader();
+        if (authorizationHeaderIs) { return await this.request.get('/orders', { headers:authorizationHeaderIs }) }
         return await this.request.get('/orders', { headers:header });
     }
 
-    async getSpecificOrder(orderId:string, authorizationHeaderIs?:null):Promise<APIResponse> { 
+    async getSpecificOrder(orderId:string, authorizationHeaderIs?:null | AuthorizationHeader):Promise<APIResponse> { 
         if (authorizationHeaderIs === null) { return await this.request.get(`orders/${orderId}`) }
-        const header = await authorizationHeader();
-        return await this.request.get(`orders/${orderId}`, { headers:header }) 
+        if (authorizationHeaderIs) { return await this.request.get(`orders/${orderId}`, { headers:authorizationHeaderIs }) }
+        return await this.request.get(`orders/${orderId}`, { headers:header })
     }
 
-    async modifySpecificOrder(orderId:string, requestBody:{ customerName:string }, authorizationHeaderIs?:null):Promise<APIResponse>{
+    async modifySpecificOrder(orderId:string, requestBody:{ customerName:string }, authorizationHeaderIs?:null | AuthorizationHeader):Promise<APIResponse>{
         if (authorizationHeaderIs === null) { return await this.request.patch(`orders/${orderId}`, { data:requestBody }) }        
-        const header = await authorizationHeader();
+        if (authorizationHeaderIs) { return await this.request.patch(`orders/${orderId}`, { headers:authorizationHeaderIs, data:requestBody }) }
         return await this.request.patch(`orders/${orderId}`, { headers:header, data:requestBody })
     }
 
-    async deleteSpecificOrder(orderId:string, authorizationHeaderIs?:null):Promise<APIResponse>{
+    async deleteSpecificOrder(orderId:string, authorizationHeaderIs?:null | AuthorizationHeader):Promise<APIResponse>{
         if (authorizationHeaderIs === null) { return await this.request.delete(`orders/${orderId}`) }
-        const header = await authorizationHeader();
+        if (authorizationHeaderIs) { return await this.request.delete(`orders/${orderId}`, { headers: authorizationHeaderIs }) }
         return await this.request.delete(`orders/${orderId}`, { headers:header })
     }
 
