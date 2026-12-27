@@ -12,58 +12,11 @@ The framework covers 20+ API test scenarios across the following endpoints:
 - **Authentication** - Testing authentication-related functionality.
 
 ## Playwright Test Report
-[View the test execution report here](https://naveenkumar-n-k.github.io/simple-books-api-test-automation-framework/)
+[View the test execution report here](https://drive.google.com/file/d/1JZj5vRVWeXCV-T64hOaHZsvDVhFOEqRW/view?usp=drivesdk)
 
 ## Test Coverage
 The framework covers the following API endpoints and test scenarios:
-### Endpoints
-- Authentication
-   - POST /api-clients
-- Books
-   - GET /books
-   - GET /books/:bookId
-- Orders
-   - GET /orders
-   - GET /orders/:orderId
-   - PATCH /orders/:orderId
-   - DELETE /orders/:orderId
-   - POST /orders
-### Test Scenarios
-- Authentication Endpoints
-   - Positive flow
-      - register valid API client
-   - Negative flow
-      - re-register existing API client
-- Books Endpoints
-   - Positive flow
-      - get books without query parameters
-      - get books with valid query parameters
-      - get a book with valid book id
-   - Negative flow
-      - get books with invalid 'type' query parameter
-      - get books with invalid 'limit' query parameter
-      - get books with both invalid (type & limit) query parameters
-      - get a book with invalid book id
-- Orders Endpoints
-   - Positive flow
-      - get orders
-      - get an order
-      - post an order
-      - patch a customer name of an existing order
-      - delete an order
-   - Negative flow
-      - get orders without authorization
-      - get an order without authorization
-      - post an order with invalid authorization
-      - post an order with invalid data (unavailable book id)
-      - post an order without authorization
-      - post an order without request body
-      - patch a customer name without authorization
-      - delete an order without authorization
-### Summary
-- Total Test Cases: 22
-- Passed: 22
-- Failed: 0
+[View the test coverage document](https://docs.google.com/spreadsheets/d/1Y2llmqFAESNWD11UgffHSSq4Cim3z1sJ/edit?usp=drivesdk&ouid=106748532182946809449&rtpof=true&sd=true)
 
 ## Authorization & Credentials
 The authorization credentials required for protected API endpoints can be obtained through the following process:
