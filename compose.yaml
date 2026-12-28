@@ -1,0 +1,14 @@
+services:
+  playwright-test:
+    build: .
+    image: playwright-test:v1.0
+    pull_policy: build
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      - CLIENT_NAME=${CLIENT_NAME}
+      - CLIENT_EMAIL=${CLIENT_EMAIL}
+      - ACCESS_TOKEN=${ACCESS_TOKEN}
+    volumes:
+      - ./test-report:/test/test-report

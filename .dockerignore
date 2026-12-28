@@ -1,0 +1,16 @@
+# dependency files
+/node_modules
+
+# test report files 
+/playwright-report
+/test-report
+/test-results
+
+# version control & workflow files
+/.github
+.gitignore
+.env
+
+# docker files
+Dockerfile
+compose.yaml

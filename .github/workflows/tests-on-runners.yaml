@@ -1,0 +1,59 @@
+name: playwright-tests
+on:
+  workflow_dispatch:
+jobs:
+  direct-execution:
+    runs-on: windows-latest
+    steps:
+      - name: Referring the repository
+        uses: actions/checkout@v7
+        
+      - name: Installing node
+        uses: actions/setup-node@v7
+        with: 
+          node-version: 24
+
+      - name: Installing dependencies
+        run: npm ci
+      
+      - name: Running playwright tests
+        run: npx playwright test
+        env:
+          CLIENT_NAME: ${{secrets.CLIENT_NAME}}
+          CLIENT_EMAIL: ${{secrets.CLIENT_EMAIL}}
+          ACCESS_TOKEN: ${{secrets.ACCESS_TOKEN}}
+          
+      - name: Test report
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test report-windows-direct-execution
+          path: |
+            test-report/
+          retention-days: 30
+
+  containerized-execution:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Referring the repository
+        uses: actions/checkout@v7
+
+      - name: Building image and running container
+        run: docker compose up
+        env:
+          CLIENT_NAME: ${{secrets.CLIENT_NAME}}
+          CLIENT_EMAIL: ${{secrets.CLIENT_EMAIL}}
+          ACCESS_TOKEN: ${{secrets.ACCESS_TOKEN}}
+
+      - name: Test report
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test report-ubuntu-containerized-execution
+          path: |
+            test-report/
+          retention-days: 30
+
+      - name: Clean up docker container
+        if: always()
+        run: docker compose down
