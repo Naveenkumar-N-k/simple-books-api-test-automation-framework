@@ -1,18 +1,24 @@
 ## Project Overview
-Developed an automated API testing framework using Playwright, implementing 25+ test cases to validate the functionality, correctness, and reliability of a Public API application (Simple Books API-A Public API).
+Developed an automated API testing framework using Playwright, implementing 25+ test cases to validate the functionality, correctness, and reliability of a public API application (Simple Books API).
 
 The framework follows the **Service Object Model (SOM)** design pattern, promoting:
-- **Reusability** - Can re-use service methods across multiple test cases.
-- **Scalability** - Easier to extend the framework to accommodate additional API endpoints & test scenarios.
-- **Maintainability** - Keeps the API service logic separate from test scripts for better organization & easier maintenance.
+- **Reusability** - Reuses service methods across multiple test cases
+- **Scalability** - Easily extends to accommodate additional API endpoints and test scenarios.
+- **Maintainability** - Separates API service logic from test scripts for better organization and easier maintenance.
+
+**Containerization & CI:**
+- Containerized the framework using Docker to provide a consistent and reproducible test execution environment.
+- Supports both direct and Docker-based execution on local systems and GitHub-hosted runners.
+- Integrated both execution methods into GitHub Actions, enabling flexible and repeatable CI test execution.
 
 **Key Value Delivered:**
-- Improved API reliability through systematic and repeatable test execution.
-- Reduced manual testing effort by automation.
-- Enabled identification of API defects and unexpected behavior in the application development stage itself.
+- Improved API quality through systematic and repeatable test execution.
+- Reduced manual testing effort through automation.
+- Enabled early (in application development stage) identification of API defects and unexpected behavior.
+- Improved execution consistency across different environments through containerization.
 - Established a reusable foundation for continuous API quality validation.
 
-*Built an automation solution that helps maintain the quality and reliability of an API application.*
+*Built an automated API quality validation solution combining structured test automation, containerization, and CI practices to help maintain the quality and reliability of an API application*
 
 ## Playwright Test Report
 [View the test execution report here](https://drive.google.com/file/d/1JZj5vRVWeXCV-T64hOaHZsvDVhFOEqRW/view?usp=drivesdk)
