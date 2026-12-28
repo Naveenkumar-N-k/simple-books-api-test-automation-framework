@@ -1,15 +1,18 @@
 ## Project Overview
-This project is a Playwright Test Automation Framework developed to automate API testing for the Simple Books API (A publicly available API).
+Developed an automated API testing framework using Playwright, implementing 25+ test cases to validate the functionality, correctness, and reliability of a Public API application (Simple Books API-A Public API).
 
 The framework follows the **Service Object Model (SOM)** design pattern, promoting:
 - **Reusability** - Can re-use service methods across multiple test cases.
 - **Scalability** - Easier to extend the framework to accommodate additional API endpoints & test scenarios.
 - **Maintainability** - Keeps the API service logic separate from test scripts for better organization & easier maintenance.
 
-The framework covers 20+ API test scenarios across the following endpoints:
-- **Books** - Testing book-related API operations.
-- **Orders** - Testing order-related API operations.
-- **Authentication** - Testing authentication-related functionality.
+**Key Value Delivered:**
+- Improved API reliability through systematic and repeatable test execution.
+- Reduced manual testing effort by automation.
+- Enabled identification of API defects and unexpected behavior in the application development stage itself.
+- Established a reusable foundation for continuous API quality validation.
+
+*Built an automation solution that helps maintain the quality and reliability of an API application.*
 
 ## Playwright Test Report
 [View the test execution report here](https://drive.google.com/file/d/1JZj5vRVWeXCV-T64hOaHZsvDVhFOEqRW/view?usp=drivesdk)
@@ -31,7 +34,7 @@ The stored credentials are retrieved from environment variables and used in test
 This approach helps to avoid hardcoding the sensitive credentials in the source code & makes credential management easier.
 
 ## Tech Stack
-- **Playwright** - Automation framework
+- **Playwright** - Test Automation framework
 - **TypeScript** - Programming language
 - **Node.js** - JavaScript runtime environment
 
